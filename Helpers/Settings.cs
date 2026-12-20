@@ -57,8 +57,9 @@ namespace NullSave.Pix
         public WindowBounds? Gallery { get; set; }
 
         /// <summary>
-        /// Where a viewer opened from File Explorer was when not full screen, in screen pixels; null until one has been
-        /// closed. (A viewer opened from the gallery opens over the gallery instead.)
+        /// Where a viewer opened from File Explorer was as a normal window (not maximized or full screen), in screen pixels;
+        /// null until one has been closed. It always reopens as a normal window. (A viewer opened from the gallery opens
+        /// over the gallery instead.)
         /// </summary>
         public WindowBounds? Viewer { get; set; }
 
@@ -74,7 +75,7 @@ namespace NullSave.Pix
         /// <summary>How photos are ordered.</summary>
         public PhotoSort Sort { get; set; } = PhotoSort.NewestFirst;
 
-        /// <summary>Whether photos open full screen.</summary>
+        /// <summary>Whether photos opened from the gallery open full screen (ones opened from File Explorer open in a window).</summary>
         public bool ViewerFullScreen { get; set; } = true;
 
         /// <summary>Whether the mouse wheel zooms the photo (true) or moves to the next or previous one (false).</summary>

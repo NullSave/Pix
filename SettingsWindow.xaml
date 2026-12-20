@@ -12,9 +12,9 @@
             <StackPanel Margin="28,4,28,24">
 
                 <TextBlock Text="Viewing photos" Style="{StaticResource SectionTitle}"/>
-                <CheckBox x:Name="FullScreenCheck" Content="Open photos full screen"/>
+                <CheckBox x:Name="FullScreenCheck" Content="Open photos from the gallery full screen"/>
                 <TextBlock Style="{StaticResource DimText}" Margin="28,2,0,0" TextWrapping="Wrap"
-                           Text="F11 or the button at the bottom right switches between full screen and a window at any time."/>
+                           Text="Pictures opened from File Explorer open in a window, at the size and place you last left one. F11 or the button at the bottom right switches between full screen and a window at any time."/>
 
                 <TextBlock Text="The mouse wheel" Margin="0,18,0,6"/>
                 <RadioButton x:Name="WheelZoomRadio" GroupName="Wheel" Content="Zooms in and out"/>

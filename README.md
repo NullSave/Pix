@@ -19,7 +19,7 @@ There's no account, no cloud sync, no editor and no AI. Pix never changes your f
 
 **Viewer**
 
-- Opens full screen by default (a setting), with the bars fading away when the mouse is still. F11 switches between full screen and a window.
+- From the gallery, opens full screen by default (a setting), with the bars fading away when the mouse is still. A picture opened from File Explorer opens in a window instead, at the size and place you last left one. F11 switches between full screen and a window.
 - Zoom like the current Photos app: mouse wheel at the cursor, the zoom slider, **+** and **−** buttons, presets from 25% to 1600%, double-click to flip between fit and 100%. 100% is one image pixel per screen pixel, so photos are pixel-sharp at 100% and above, even on high-DPI screens. Fit fills the view, enlarging pictures smaller than the screen; zoom out or press 1 to see one at its actual size.
 - Drag to pan when zoomed in; the arrow keys pan too.
 - Next and previous with the arrow keys, the on-screen arrows, the mouse side buttons or the filmstrip (T).

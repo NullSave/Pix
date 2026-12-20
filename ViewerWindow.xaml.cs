@@ -100,7 +100,8 @@ namespace NullSave.Pix
             InfoToggle.IsChecked = settings.ShowInfo;
             InfoPanel.Visibility = settings.ShowInfo ? Visibility.Visible : Visibility.Collapsed;
 
-            if (settings.ViewerFullScreen)
+            // A picture opened from File Explorer opens in a window instead, where it was left last time.
+            if (settings.ViewerFullScreen && m_fromGallery)
             {
                 SetFullScreen(true);
             }
@@ -240,7 +241,8 @@ namespace NullSave.Pix
 
         /// <summary>
         /// From the gallery, the viewer opens exactly over it, on the same monitor, so leaving full screen lands where the
-        /// user already was. On its own it uses the size and place it had last time.
+        /// user already was. On its own it opens as a normal window, never maximized or full screen, with the size and
+        /// place that window had last time.
         /// <para>
         /// The window is placed in screen pixels once it has a handle, and only then maximized or made full screen, so it
         /// fills the monitor it belongs on (see <see cref="WindowPlacement"/> for why WPF's own units can't do this).
@@ -254,7 +256,7 @@ namespace NullSave.Pix
                 ShowInTaskbar = false;
             }
 
-            m_restoreState = bounds is { Maximized: true } ? WindowState.Maximized : WindowState.Normal;
+            m_restoreState = gallery != null && bounds is { Maximized: true } ? WindowState.Maximized : WindowState.Normal;
             WindowStartupLocation = bounds is { IsUsable: true } ? WindowStartupLocation.Manual : WindowStartupLocation.CenterScreen;
 
             SourceInitialized += (_, _) =>
@@ -1110,10 +1112,9 @@ namespace NullSave.Pix
             bool filmstrip = StripToggle.IsChecked == true;
             bool info = m_slideshow ? m_slideshowHadInfo : InfoToggle.IsChecked == true;
             // A viewer opened from the gallery always opens over the gallery, so only a standalone viewer remembers its place.
-            // The restored bounds are the windowed size and place even in full screen; whether it was maximized comes
-            // from before full screen.
+            // The bounds are the normal window's size and place even when maximized or full screen, and that is all it
+            // reopens with.
             var bounds = m_fromGallery ? null : WindowPlacement.Get(this);
-            bool maximized = m_fullScreen ? m_restoreState == WindowState.Maximized : WindowState == WindowState.Maximized;
 
             Settings.Change(s =>
             {
@@ -1121,7 +1122,7 @@ namespace NullSave.Pix
                 s.ShowInfo = info;
                 if (bounds is { IsUsable: true })
                 {
-                    s.Viewer = bounds with { Maximized = maximized };
+                    s.Viewer = bounds with { Maximized = false };
                 }
             });
         }
