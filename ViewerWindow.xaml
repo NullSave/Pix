@@ -1,0 +1,167 @@
+<Window x:Class="NullSave.Pix.ViewerWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:NullSave.Pix"
+        Title="Pix" Width="1200" Height="800" MinWidth="560" MinHeight="380"
+        Icon="Pix.ico" Background="{StaticResource ViewerBackBrush}">
+    <Grid x:Name="Root">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="Auto"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- The photo. In full screen it spans every row and the bars float over it. -->
+        <Grid x:Name="Stage" Grid.Row="1" Background="{StaticResource ViewerBackBrush}">
+            <local:ZoomView x:Name="View"/>
+            <TextBlock x:Name="MessageText" HorizontalAlignment="Center" VerticalAlignment="Center" TextAlignment="Center"
+                       TextWrapping="Wrap" MaxWidth="460" FontSize="15" Foreground="{StaticResource SoftTextBrush}" Visibility="Collapsed"/>
+            <Button x:Name="PrevButton" Style="{StaticResource RoundButton}" Content="&#xE76B;" HorizontalAlignment="Left" Margin="16,0,0,0" ToolTip="Previous (Left arrow)"/>
+            <Button x:Name="NextButton" Style="{StaticResource RoundButton}" Content="&#xE76C;" HorizontalAlignment="Right" Margin="0,0,16,0" ToolTip="Next (Right arrow)"/>
+            <Border x:Name="Toast" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,120" Padding="16,8" CornerRadius="6"
+                    Background="#E8303030" BorderBrush="#30FFFFFF" BorderThickness="1" IsHitTestVisible="False" Opacity="0">
+                <TextBlock x:Name="ToastText" FontSize="14"/>
+            </Border>
+        </Grid>
+
+        <!-- Top bar -->
+        <Border x:Name="TopBar" Grid.Row="0" Height="48" Background="{StaticResource ViewerBarBrush}" VerticalAlignment="Top">
+            <DockPanel Margin="6,0">
+                <Button x:Name="BackButton" Style="{StaticResource BarButton}" Content="&#xE72B;" ToolTip="Back to the gallery (Esc)"/>
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                    <Button x:Name="RotateLeftButton" Style="{StaticResource BarButton}" ToolTip="Rotate left (Shift+R). Pix doesn't change the file.">
+                        <TextBlock Text="&#xE149;" RenderTransformOrigin="0.5,0.5">
+                            <TextBlock.RenderTransform>
+                                <ScaleTransform ScaleX="-1"/>
+                            </TextBlock.RenderTransform>
+                        </TextBlock>
+                    </Button>
+                    <Button x:Name="RotateRightButton" Style="{StaticResource BarButton}" Content="&#xE149;" ToolTip="Rotate right (R). Pix doesn't change the file."/>
+                    <Rectangle Style="{StaticResource BarDivider}"/>
+                    <Button x:Name="CopyButton" Style="{StaticResource BarButton}" Content="&#xE8C8;" ToolTip="Copy (Ctrl+C)"/>
+                    <Button x:Name="DeleteButton" Style="{StaticResource BarButton}" Content="&#xE74D;" ToolTip="Move to the Recycle Bin (Delete)"/>
+                    <Button x:Name="MoreButton" Style="{StaticResource BarButton}" Content="&#xE712;" ToolTip="More"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="8,0,12,0">
+                    <TextBlock x:Name="NameText" FontSize="14" FontWeight="SemiBold" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                    <TextBlock x:Name="PositionText" Style="{StaticResource DimText}" Margin="14,0,0,0" VerticalAlignment="Center"/>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <!-- Filmstrip -->
+        <Border x:Name="StripBar" Grid.Row="2" Background="{StaticResource ViewerBarBrush}" Visibility="Collapsed">
+            <local:FilmStrip x:Name="Strip"/>
+        </Border>
+
+        <!-- Bottom bar -->
+        <Border x:Name="BottomBar" Grid.Row="3" Height="48" Background="{StaticResource ViewerBarBrush}" BorderBrush="#14FFFFFF" BorderThickness="0,1,0,0">
+            <Grid Margin="6,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Orientation="Horizontal" ClipToBounds="True">
+                    <ToggleButton x:Name="StripToggle" Style="{StaticResource BarButton}" ToolTip="Filmstrip (T)">
+                        <Grid Width="16" Height="16">
+                            <Rectangle Stroke="White" StrokeThickness="1.2" RadiusX="1.5" RadiusY="1.5" Margin="1,1,1,6"/>
+                            <Rectangle Fill="White" Width="3.6" Height="3" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="1,0,0,1"/>
+                            <Rectangle Fill="White" Width="3.6" Height="3" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,1"/>
+                            <Rectangle Fill="White" Width="3.6" Height="3" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,1,1"/>
+                        </Grid>
+                    </ToggleButton>
+                    <ToggleButton x:Name="SlideshowToggle" Style="{StaticResource BarButton}" Content="&#xE786;" ToolTip="Slideshow (F5)"/>
+                    <Rectangle Style="{StaticResource BarDivider}"/>
+                    <TextBlock x:Name="FormatText" Style="{StaticResource BarText}"/>
+                    <TextBlock x:Name="DimensionsIcon" Style="{StaticResource Glyph}" Text="&#xE799;" FontSize="14" Foreground="{StaticResource DimTextBrush}" Margin="10,0,0,0"/>
+                    <TextBlock x:Name="DimensionsText" Style="{StaticResource BarText}"/>
+                    <TextBlock Style="{StaticResource Glyph}" Text="&#xE74E;" FontSize="14" Foreground="{StaticResource DimTextBrush}" Margin="10,0,0,0"/>
+                    <TextBlock x:Name="SizeText" Style="{StaticResource BarText}"/>
+                </StackPanel>
+
+                <ToggleButton x:Name="InfoToggle" Grid.Column="1" Style="{StaticResource BarButton}" Content="&#xE946;" ToolTip="Info (I)"/>
+
+                <StackPanel Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button x:Name="FitButton" Style="{StaticResource BarButton}">
+                        <Grid>
+                            <TextBlock x:Name="FitGlyph" Text="&#xE9A6;"/>
+                            <TextBlock x:Name="ActualText" Text="1:1" FontFamily="Segoe UI Variable Text, Segoe UI" FontSize="13" FontWeight="SemiBold" Visibility="Collapsed"/>
+                        </Grid>
+                    </Button>
+                    <Button x:Name="ZoomMenuButton" Style="{StaticResource BarTextButton}" MinWidth="80" ToolTip="Zoom level">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock x:Name="ZoomText" Text="100%" MinWidth="40" TextAlignment="Right" VerticalAlignment="Center"/>
+                            <TextBlock Style="{StaticResource Glyph}" Text="&#xE70D;" FontSize="10" Margin="8,1,0,0"/>
+                        </StackPanel>
+                    </Button>
+                    <Button x:Name="ZoomOutButton" Style="{StaticResource BarButton}" Content="&#xE71F;" ToolTip="Zoom out (Ctrl+Minus)"/>
+                    <Slider x:Name="ZoomSlider" Width="140" Minimum="0" Maximum="1000" VerticalAlignment="Center" Focusable="False" IsMoveToPointEnabled="True" Margin="2,0"/>
+                    <Button x:Name="ZoomInButton" Style="{StaticResource BarButton}" Content="&#xE8A3;" ToolTip="Zoom in (Ctrl+Plus)"/>
+                    <Rectangle Style="{StaticResource BarDivider}"/>
+                    <Button x:Name="FullScreenButton" Style="{StaticResource BarButton}" Content="&#xE740;" ToolTip="Full screen (F11)"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Info panel -->
+        <Border x:Name="InfoPanel" Grid.Column="1" Grid.RowSpan="4" Width="320" Background="{StaticResource PanelBrush}"
+                BorderBrush="#14FFFFFF" BorderThickness="1,0,0,0" Visibility="Collapsed">
+            <DockPanel>
+                <DockPanel DockPanel.Dock="Top" Margin="20,10,8,0" Height="40">
+                    <Button x:Name="CloseInfoButton" DockPanel.Dock="Right" Style="{StaticResource BarButton}" Content="&#xE711;" FontSize="12" ToolTip="Close"/>
+                    <TextBlock Text="Info" FontSize="20" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                </DockPanel>
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
+                    <StackPanel Margin="20,4,20,24">
+                        <TextBox x:Name="InfoName" Style="{StaticResource InfoValue}" FontSize="16" FontWeight="SemiBold" Margin="0,8,0,0"/>
+
+                        <StackPanel x:Name="InfoTakenRow">
+                            <TextBlock Text="Date taken" Style="{StaticResource InfoLabel}"/>
+                            <TextBox x:Name="InfoTaken" Style="{StaticResource InfoValue}"/>
+                        </StackPanel>
+                        <StackPanel>
+                            <TextBlock Text="Date modified" Style="{StaticResource InfoLabel}"/>
+                            <TextBox x:Name="InfoModified" Style="{StaticResource InfoValue}"/>
+                        </StackPanel>
+                        <StackPanel x:Name="InfoDimensionsRow">
+                            <TextBlock Text="Dimensions" Style="{StaticResource InfoLabel}"/>
+                            <TextBox x:Name="InfoDimensions" Style="{StaticResource InfoValue}"/>
+                        </StackPanel>
+                        <StackPanel>
+                            <TextBlock Text="File size" Style="{StaticResource InfoLabel}"/>
+                            <TextBox x:Name="InfoSize" Style="{StaticResource InfoValue}"/>
+                        </StackPanel>
+                        <StackPanel x:Name="InfoFormatRow">
+                            <TextBlock Text="Format" Style="{StaticResource InfoLabel}"/>
+                            <TextBox x:Name="InfoFormat" Style="{StaticResource InfoValue}"/>
+                        </StackPanel>
+                        <StackPanel x:Name="InfoCameraRow">
+                            <TextBlock Text="Camera" Style="{StaticResource InfoLabel}"/>
+                            <TextBox x:Name="InfoCamera" Style="{StaticResource InfoValue}"/>
+                        </StackPanel>
+                        <StackPanel x:Name="InfoLensRow">
+                            <TextBlock Text="Lens" Style="{StaticResource InfoLabel}"/>
+                            <TextBox x:Name="InfoLens" Style="{StaticResource InfoValue}"/>
+                        </StackPanel>
+                        <StackPanel x:Name="InfoExposureRow">
+                            <TextBlock Text="Exposure" Style="{StaticResource InfoLabel}"/>
+                            <TextBox x:Name="InfoExposure" Style="{StaticResource InfoValue}"/>
+                        </StackPanel>
+                        <StackPanel>
+                            <TextBlock Text="Folder" Style="{StaticResource InfoLabel}"/>
+                            <TextBox x:Name="InfoFolder" Style="{StaticResource InfoValue}"/>
+                        </StackPanel>
+                        <Button x:Name="InfoShowButton" Content="Show in folder" HorizontalAlignment="Left" Margin="0,16,0,0" Focusable="False"/>
+                    </StackPanel>
+                </ScrollViewer>
+            </DockPanel>
+        </Border>
+    </Grid>
+</Window>

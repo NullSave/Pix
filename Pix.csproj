@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>Pix</AssemblyName>
+    <RootNamespace>NullSave.Pix</RootNamespace>
+    <Version>1.0.0</Version>
+    <Product>Pix</Product>
+    <Description>Photo album and viewer: your folders, fast thumbnails, full-screen viewing with zoom</Description>
+    <ApplicationIcon>Pix.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Title>Pix</Title>
+
+    <!-- WPF's Fluent theme (ThemeMode) is still flagged experimental in .NET 10. -->
+    <NoWarn>$(NoWarn);WPF0001</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Resource Include="Pix.ico" />
+  </ItemGroup>
+
+</Project>
